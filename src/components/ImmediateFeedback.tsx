@@ -99,14 +99,14 @@ const ImmediateFeedback = ({
   return (
     <AnimatePresence>
       <motion.div
-        className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50"
+        className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50 overflow-y-auto"
         variants={backdropVariants}
         initial="hidden"
         animate="visible"
         exit="exit"
       >
         <motion.div
-          className="bg-white rounded-lg shadow-2xl max-w-md w-full overflow-hidden"
+          className="bg-white rounded-lg shadow-2xl max-w-4xl w-full overflow-hidden my-8"
           variants={modalVariants}
           initial="hidden"
           animate="visible"
@@ -115,7 +115,7 @@ const ImmediateFeedback = ({
           {/* Header */}
           <motion.div
             className={cn(
-              "p-6 text-white flex items-center gap-3",
+              "p-6 text-white flex items-center gap-3 sticky top-0",
               isCorrect ? "bg-green-500" : "bg-red-500"
             )}
             variants={headerVariants}
@@ -131,9 +131,9 @@ const ImmediateFeedback = ({
             </h3>
           </motion.div>
 
-          {/* Content */}
+          {/* Content - con scroll interno */}
           <motion.div
-            className="p-6 space-y-4"
+            className="p-6 space-y-4 max-h-[calc(90vh-200px)] overflow-y-auto"
             variants={contentVariants}
             initial="hidden"
             animate="visible"
@@ -237,6 +237,24 @@ const ImmediateFeedback = ({
               {questionNumber === totalQuestions ? "Ver Resultados" : "Siguiente Pregunta"}
             </motion.button>
           </motion.div>
+
+          {/* Footer Button - Sticky en el fondo */}
+          <div className="sticky bottom-0 bg-white border-t border-gray-200 p-6">
+            <motion.button
+              onClick={onContinue}
+              variants={itemVariants}
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              className={cn(
+                "w-full py-3 px-4 rounded-lg font-semibold text-white transition-all",
+                isCorrect
+                  ? "bg-green-500 hover:bg-green-600"
+                  : "bg-red-500 hover:bg-red-600"
+              )}
+            >
+              {questionNumber === totalQuestions ? "Ver Resultados" : "Siguiente Pregunta"}
+            </motion.button>
+          </div>
         </motion.div>
       </motion.div>
     </AnimatePresence>

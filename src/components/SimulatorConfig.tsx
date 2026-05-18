@@ -117,7 +117,7 @@ const SimulatorConfigForm = ({
               {[
                 { value: "15", label: "15 preguntas" },
                 { value: "25", label: "25 preguntas" },
-                { value: "50", label: "50 preguntas" },
+                { value: "50", label: "50 preguntas (o todas si hay menos)" },
               ].map((option, i) => (
                 <motion.label
                   key={option.value}

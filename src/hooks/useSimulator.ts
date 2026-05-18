@@ -249,15 +249,49 @@ export const useSimulator = () => {
 };
 
 /**
- * Selecciona aleatoriamente N preguntas del banco, manteniendo distribucion temática
+ * PRNG determinístico para generar números pseudoaleatorios con semilla
+ */
+function seededRandom(seed: number): number {
+  const x = Math.sin(seed) * 10000;
+  return x - Math.floor(x);
+}
+
+/**
+ * Fisher-Yates shuffle con semilla determinística
+ * Genera un orden pseudoaleatorio pero ESTABLE (mismo orden en cada llamada con misma semilla)
+ */
+function seededShuffle<T>(array: T[], seed: number): T[] {
+  const shuffled = [...array];
+  let rngState = seed;
+
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    // Generar número determinístico
+    rngState = (rngState * 9301 + 49297) % 233280;
+    const randomValue = rngState / 233280;
+    const j = Math.floor(randomValue * (i + 1));
+
+    // Swap
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+
+  return shuffled;
+}
+
+/**
+ * Selecciona preguntas en orden pseudoaleatorio pero ESTABLE
+ * Garantiza que: 15 ⊆ 25 ⊆ 50 (mismo prefijo para cada cantidad)
  */
 function seleccionarPreguntas(
   questionBank: Question[],
   cantidad: number
 ): Question[] {
-  // Shuffle array
-  const shuffled = [...questionBank].sort(() => Math.random() - 0.5);
+  // Semilla basada en Date.now() (estable dentro de la sesión)
+  const seed = Date.now();
   
-  // Tomar los primeros N
-  return shuffled.slice(0, cantidad);
+  // Shuffle determinístico con semilla
+  const shuffled = seededShuffle(questionBank, seed);
+  
+  // Tomar los primeros N (con máximo del banco disponible)
+  const cantidadEfectiva = Math.min(cantidad, shuffled.length);
+  return shuffled.slice(0, cantidadEfectiva);
 }

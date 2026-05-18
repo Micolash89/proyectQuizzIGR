@@ -40,6 +40,7 @@ export default function SimulatorPage() {
     return (
       <div>
         <QuestionCard
+          key={preguntaActualData.id}
           question={preguntaActualData}
           questionNumber={state.preguntaActual + 1}
           totalQuestions={state.preguntas.length}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import type { Question, Option, OptionLabel } from "@/src/types/simulator";
 import { cn } from "@/lib/utils";
@@ -26,6 +26,11 @@ const QuestionCard = ({
 }: QuestionCardProps) => {
   const [localSelected, setLocalSelected] = useState<OptionLabel[]>(selectedAnswers);
   const isSingle = question.tipo === "single";
+
+  // Sincronizar localSelected cuando cambia la pregunta (por key) o selectedAnswers
+  useEffect(() => {
+    setLocalSelected(selectedAnswers);
+  }, [question.id, selectedAnswers]);
 
   const containerVariants = {
     hidden: { opacity: 0, y: 20 },
