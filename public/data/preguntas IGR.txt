@@ -1,0 +1,235 @@
+Si decimos que toda especificación de requisitos de software (ERS) debe permitir organizarse
+jerárquicamente, según su relevancia para el negocio respecto de otras ERS, clasificándose en
+esenciales, condicionales y opcionales, estamos hablando de garantizar la cualidad de ser una
+especificación:
+a) Completa.
+b) Consistente.
+c) Inequívoca.
+d) Correcta.
+e) Trazable.
+f) Priorizable.(x)
+g) Modificable.
+h) Verificable.
+i) Clara.
+
+Indique qué aseveraciones son completamente verdaderas:
+a) “Sólo el equipo del cliente, tiene la autoridad y la capacidad de certificar que estamos
+construyendo el sistema correcto, validando cada etapa del ciclo de vida de desarrollo de
+software”.(x)
+b) “El costo relativo de corregir un error, se mantiene constante a lo largo de todo el ciclo de vida de
+desarrollo de software”.
+c) “En cualquier escenario de desarrollo de software, es absolutamente imposible iniciar cualquier
+instancia del diseño, antes de que se finalice total y completamente toda instancia de adquisición de
+conocimiento y de análisis de la necesidad del cliente”.
+d) “El desarrollo de software siguiendo un proceso lineal ya no tiene absolutamente ningún ámbito de
+aplicación en la actualidad”.
+e) Todas las aseveraciones anteriores son completamente verdaderas.
+
+Analizando los diferentes modelos de proceso de ingeniería de requisitos estudiados, cuáles no son
+subprocesos propios del mismo:
+a) Obtención y análisis de requerimientos.
+b) Elicitación.
+c) Entrevista abierta o cerrada.(x)
+d) Relevamiento.(x)
+e) Validación.
+f) Encuesta.(x)
+g) Estudio de viabilidad.
+
+1) Sea el proceso de adquisición de conocimientos:
+a) Ordene secuencialmente (con números naturales) las fases de ejecución del proceso de elicitación.
+Tache aquellas que no correspondan al mismo.
+…) Elaborar una arquitectura de la solución propuesta.
+…) Verificar con el cliente si estamos desarrollando correctamente el sistema.
+…) Evaluar la calidad del software producido.
+5) Educir profundamente y al detalle.
+4) Adquirir conocimiento sobre tópicos generales, especialmente de los expertos y usuarios.
+2) Analizar e informar si es el proyecto es operativa, técnica y económicamente posible de realizar.
+3) Obtener información de fuentes documentales y artefactos.
+1) Encontrarse con el cliente para interiorizarnos de la necesidad y el dominio.
+(ya están ordenadas, las que comienzan con ... no son las correctas sino que están como tachadas)
+
+Indique qué técnicas de extracción de conocimiento puede aplicarse con pertinencia para elicitar
+conocimientos del supervisor como eventual usuario o experto del dominio XXX:
+i) Coloquio.
+ii) Encuesta mediante un formulario de opciones múltiples.
+iii) Análisis de protocolos.
+iv) Transcripción de grabación.
+v) Entrevista cerrada.
+vi) Card sorting (priorización de tarjetas).
+vii) Ninguna técnica de extracción puede aplicarse.(X)
+viii)Entrevista abierta.
+ix) Brain storm (lluvia de ideas).
+x) Amenazas coercitivas.
+xi) Análisis mediante inteligencia artificial de grabaciones.
+
+¿Cuáles de las siguientes fuentes de información representan al concepto de “lo que (realmente) es" en la organización del dominio?
+i) Los registros internos (asistencia, entradas y salidas, ventas, inventario, etc.).(X)
+ii) La documentación formal (manuales de procedimientos, instructivos, etc.).
+iii) Los libros de quejas y sugerencias.
+iv) La observación directa.(X)
+v) La documentación informal (mensajes internos y/o privados, comentarios, etc.).(X)
+
+¿Cuáles de las siguientes fuentes de información representan al concepto de “los hechos" en la organización del dominio?
+i) La documentación informal (mensajes internos y/o privados, comentarios, etc.).
+ii) Los registros internos (asistencia, entradas y salidas, ventas, inventario, etc.).(X)
+iii) La documentación formal (manuales de procedimientos, instructivos, etc.).
+iv) Las personas.
+v) La observación directa.(X)
+
+Señale si, según el estándar IEEE 830:1998, es restricción del tipo:
+(1) Políticas de la empresa.
+(2) Limitaciones del hardware.
+(3) Interfaces con otras aplicaciones.
+(4) Lenguaje(s) de programación.
+(5) Protocolos de comunicación.
+(6) Requisitos de habilidad.(X)
+(7) Criticalidad de la aplicación.
+(8) Consideraciones acerca de la seguridad.
+
+¿Cuáles de las siguientes técnicas me permiten educir información de muchas personas que cubren el mismo rol, sobre todo cuando el mismo corresponde al nivel operativo de la organización del dominio?
+a) Entrevista.
+b) Priorización de tarjetas (Card Sorting).
+c) Observación directa.
+d) Cuestionario.
+e) Encuesta.(X)
+f) Lluvia de ideas (Brainstorming).
+
+Señale cuáles serían historias de usuario válidas para la aplicación AcadApp, que puedan emanar del
+enunciado del caso de estudio:
+a) “Yo, como empleado de la Secretaría Académica, quiero que la aplicación me provea de un listado de
+solicitudes de inscripción a comisiones, para seleccionar una a fin de autorizarla o denegarla”.
+b) “Yo, como alumno, quiero poder ingresar un nombre de usuario y una contraseña, con el fin de que,
+verificando su validez, la aplicación me permita cerrar sesión en la misma”.
+c) “Yo, como empleado del Departamento de Alumnos, deseo ingresar los datos académicos de un
+alumno, a los efectos de efectuar el registro de una cuenta en la aplicación”.
+d) “Yo, como alumno, necesito obtener un listado de asignaturas a las que estoy habilitado a
+rendir final, con el objeto de seleccionar una de ellas, una fecha de examinación y poder
+registrar una solicitud de inscripción a examen final”.(X)
+
+¿En qué fases del ciclo de vida de desarrollo y empleo de un sistema informático no se adquiere absolutamente ningún conocimiento relevante?
+i) En ninguna se adquiere.
+ii) Análisis de viabilidad.
+iii) Conceptualización.
+iv) Implementación.
+v) Mantenimiento.
+vi) En todas se adquiere.(X)
+
+¿Cuál de las siguientes opciones lista la secuencia óptima ideal estudiada para el ciclo de educción?
+i) Primeras reuniones y evaluación de la viabilidad, extracción de conocimientos, interrogatorio inicial
+e investigación profunda.
+ii) Preparación de la sesión, ejecución de la misma, modelado, análisis y comunicación.
+iii) Preparación de la sesión, ejecución de la misma, transcripción, análisis y evaluación.(X)
+iv) Preparación del ambiente, ejecución de la sesión, transcripción, análisis, repregunta y evaluación.
+
+¿Cuáles de las siguientes fuentes de información representan al concepto de lo que "debe ser" en la
+organización del dominio?
+i) La observación directa.
+ii) La documentación informal (mensajes internos y/o privados, comentarios, etc.).
+iii) Los registros internos (asistencia, entradas y salidas, ventas, inventario, etc.).
+iv) La documentación formal (manuales de procedimientos, instructivos, etc.).(X)
+v) Los libros de quejas y sugerencias.
+
+¿Cuáles de las siguientes fuentes de información son útiles para ser utilizados
+en la validación y evaluación del sistema?
+1 Los registros internos (asistencia, entradas y salidas, ventas, inventario, etc.).(X)
+2 La documentación formal (manuales de procedimientos, instructivos, etc.).
+3 Los libros de quejas y sugerencias.
+4 La observación directa.
+
+ Indique qué técnicas de extracción de conocimiento puede aplicarse con
+pertinencia para elicitar conocimientos del supervisor como eventual usuario o
+experto del domino del sistema xxxxx:
+1 Coloquio.
+2 Entrevista cerrada.
+3 Encuesta mediante un formulario de opciones múltiples.(X)
+4 Ninguna técnica de extracción puede aplicarse.
+5 Card sorting (priorización de tarjetas.)
+
+Sea el proceso de adquisición de conocimientos:
+a. Ordene secuencialmente (con números naturales) las fases de ejecución del
+proceso de elicitación. Tache aquellas que no correspondan al mismo.
+(4) Adquirir conocimiento sobre tópicos generales, especialmente de los expertos y
+usuarios.
+…) Elaborar una arquitectura de la solución propuesta.
+(2) Analizar e informar si el proyecto es operativa, técnica y económicamente posible de
+realizar.
+…) Verificar con el cliente si estamos desarrollando correctamente el sistema.
+(5) Educir profundamente y al detalle.
+(3) Obtener información de fuentes documentales y artefactos.
+(1) Encontrarse con el cliente para interiorizarnos de la necesidad y el dominio.
+…) Evaluar la calidad del software producido.
+(ya vienen ordenadas las respuestas las que tienen ... no son las correctas, las demás son las correctas y ordenadas.)
+
+Dada una errónea especificación de requisitos, al momento de evaluar el sistema desarrollado y según lo
+que estipula el modelo de Yukio Mizuno (“Catarata de Errores”), se obtendrá:
+a) Programas imperfectos, con errores, pero corregibles.
+b) Programas imperfectos, con errores ocultos.(X)
+c) Programas imperfectos, con errores incorregibles.
+d) Funcionalidades correctas
+
+Del caso de estudio, lo referido en el fragmento “conforme lo establecido en el pliego de licitación por el ANMaC, las credenciales descargables deberán ser implementadas como archivos de formato de documento portátil (pdf), según lo establecido en la norma ISO 19005 - PDF/A-2” determina, para el portal ANMaC Web:
+a) Un requisito funcional de alto nivel.
+b) Un requisito no funcional ambiguo.
+c) Un requisito funcional de control del cumplimiento de una regla del negocio.
+d) Un requisito no funcional asociado a uno funcional (el del permitir descargar credenciales).(X)
+e) Un requisito no funcional del sistema en su conjunto.
+f) No determina requisito alguno para ANMaC Web
+
+Indique qué definiciones aplican al concepto de Verificación:
+a) El análisis de consistencia es una tarea propia de ejecutar en ella.(X)
+b) Es una actividad externa.
+c) Busca responder: ¿Estamos construyendo el producto correcto?
+d) Busca responder: ¿Estamos construyendo correctamente el producto?(X)
+e) Comparan modelos entre sí, para verificar que los mismos sean coherentes, no tengan contradicciones y no existan ambigüedades.(X)
+f) Es una actividad interna.(X)
+g) Las Reviews o Walk-throughs es una técnica aplicable a ella.
+
+Ordene secuencialmente el proceso de adquisición de conocimiento (tache si no corresponde alguna):
+(4) Educción profunda y en detalle.
+(2) Extracción de información.
+( ) Relevamiento de información..
+(1) Reuniones preliminares y evaluación de la viabilidad.
+( ) Elicitación.
+(3) Educción inicial.
+(esas son las repuestas correctas ordenadas las que no tienen numero no son las respuestas correctas)
+
+Señale las expresiones que aplican al proceso de ingeniería de requisitos:
+a) Colabora en evitar la ocurrencia de errores o, en su defecto, minimizar los costos de su mitigación.(X)
+b) Emplea sistemáticamente métodos, herramientas y técnicas.(X)
+c) Su objetivo es refinar de las necesidades expuestas por el cliente obteniendo los requisitos que deberá satisfacer la solución de sistemas a proveer.(X)
+d) Busca definir las arquitecturas y estrategias óptimas para la proyección de la solución a proveer.
+e) Puede presentar reiteradas iteraciones sobre las actividades que desarrolla.(X)
+
+Si referimos “… ayuda a las partes interesadas a establecer cuáles son los requisitos claves para el
+negocio. Dentro de una clasificación previa, se puede dividir los requisitos entre esenciales, condicionales
+y opcionales, y en cada lista ordenarlos por prioridad”, estamos hablando de:
+a) Consistencia.
+b) Trazabilidad.
+c) Una técnica de elicitación.
+d) Priorizable.(X)
+e) No ambigüedad.
+f) Uno de las características de una buena especificación de requisito.(X)
+g) Nada de lo anterior.
+
+ Si indicamos: “Esta estrategia consiste en analizar el trabajo del sujeto a través de sus relatos. En el
+análisis de protocolos, además de registrar las sesiones, se capturan los protocolos (descripciones) en
+voz alta realizados por los sujetos y su justificación, al enfrentar una situación particular. Esto se hace
+para descubrir el proceso mental subyacente.”, estamos refiriéndonos a:
+a) Una técnica de extracción.
+b) El cliente como sujeto.
+c) Una técnica de educción.(X)
+d) Un enfoque para el análisis de la viabilidad del proyecto.
+e) El experto como sujeto.(X)
+f) Una técnica de elicitación.(X)
+g) Un abordaje para conocer la necesidad estratégica a resolver
+
+
+- hacer preguntas sobre roles, del cliente y del equipo que hace el sistema.
+- hacer preguntas sobre extracción(fuentes no humanas) y educción(fuentes humanas)
+- preguntas sobre las técnicas de extracción(fuentes no humanas) de conocimiento y educción(fuentes humanas): entrevista cerrada, entrevista abierta,..etc. el porque de cada una, o plantean un escenario y tienes que seleccionar cual técnica utilizar. ventajas y desventajas de cada una.
+- caracteristicas de una ERS: completa, consistente, inequivoca, correcta, trazable, priorizable, modificable, verificable y clara.
+- Después diferencias entre lenguaje natural y formal.
+- Ciclo de Educción : 1.Preparación de la sesión, 2.Sesión ,3.Trascripción. , 4.Análisis de la sesión 5.Evaluación
+
+
+
