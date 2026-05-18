@@ -443,28 +443,111 @@ export const firstPartialQuestionBank: Question[] = [
      justificación:
        "IR: B) evita/minimiza errores, C) emplea métodos/herramientas/técnicas sistemáticamente, D) refina necesidades en requisitos, F) permite iteraciones. NO es (A) definir arquitectura (es fase de diseño), NO es (E) sin iteraciones (sí permite). El objetivo de IR es especificar, no diseñar.",
    },
-  // Q21 - Single (generada como relleno)
-  {
-    id: "q21",
-    enunciado:
-      "¿Cuáles de los siguientes son componentes de una especificación de requisitos de software (ERS)?",
-    opciones: [
-      { label: "A", text: "Solo requisitos funcionales" },
-      {
-        label: "B",
-        text: "Requisitos funcionales, no funcionales, restricciones y consideraciones",
-      },
-      { label: "C", text: "Solo especificaciones de diseño" },
-      { label: "D", text: "Solo casos de uso" },
-    ],
-    tipo: "single",
-    respuestasCorrectas: ["B"],
-    tema: "ieee_830",
-    dificultad: "media",
-    esOficial: false,
-    justificación:
-      "Una ERS completa incluye: requisitos funcionales (qué debe hacer), requisitos no funcionales (cómo debe comportarse), restricciones (limitaciones técnicas/negocio) y consideraciones especiales.",
-  },
+   // Q21 - Single (generada como relleno)
+   {
+     id: "q21",
+     enunciado:
+       "¿Cuáles de los siguientes son componentes de una especificación de requisitos de software (ERS)?",
+     opciones: [
+       { label: "A", text: "Solo requisitos funcionales" },
+       {
+         label: "B",
+         text: "Requisitos funcionales, no funcionales, restricciones y consideraciones",
+       },
+       { label: "C", text: "Solo especificaciones de diseño" },
+       { label: "D", text: "Solo casos de uso" },
+     ],
+     tipo: "single",
+     respuestasCorrectas: ["B"],
+     tema: "ieee_830",
+     dificultad: "media",
+     esOficial: false,
+     justificación:
+       "Una ERS completa incluye: requisitos funcionales (qué debe hacer), requisitos no funcionales (cómo debe comportarse), restricciones (limitaciones técnicas/negocio) y consideraciones especiales.",
+   },
+   // Q22 - Single: Lenguaje Natural vs Formal
+   {
+     id: "q22",
+     enunciado:
+       "Sea el siguiente enunciado: 'Para el reempadronamiento de socios, se pide ingresar el número de este. Si fuera distinto de 0 (cero), se le solicitará el ingreso de datos filiatorios. Esto se cumplirá hasta ingresar el número de socio igual a 0 (cero). Se deben poder contabilizar la cantidad de socios'. ¿A qué tipo de lenguaje corresponde?",
+     opciones: [
+       {
+         label: "A",
+         text: "Lenguaje formal (pseudocódigo), porque usa símbolos y sintaxis predefinida",
+       },
+       {
+         label: "B",
+         text: "Lenguaje natural, porque es coloquial, fácil de entender pero ambiguo",
+       },
+       {
+         label: "C",
+         text: "Lenguaje de diagramas de flujo, porque describe procesos secuenciales",
+       },
+       {
+         label: "D",
+         text: "Lenguaje de especificación UML, porque modela el sistema formalmente",
+       },
+     ],
+     tipo: "single",
+     respuestasCorrectas: ["B"],
+     tema: "lenguaje_natural_formal",
+     dificultad: "media",
+     esOficial: true,
+     justificación:
+       "Es lenguaje natural: coloquial, comprensible por cualquiera, pero con ambigüedad (p.ej., 'datos filiatorios' no está claramente definido). Lenguaje formal usaría símbolos y sintaxis rígida como pseudocódigo.",
+   },
+   // Q23 - Single: Identificar Lenguaje Formal
+   {
+     id: "q23",
+     enunciado:
+       "¿Cuál de los siguientes fragmentos es un ejemplo de lenguaje formal (pseudocódigo)?",
+     opciones: [
+       {
+         label: "A",
+         text: "El usuario ingresa el número de socio y si es distinto de cero se cargan datos.",
+       },
+       {
+         label: "B",
+         text: "ContSoc=0; Mientras AuxSoc <> 0: Pedir datos filiatorios; ContSoc=ContSoc+1",
+       },
+       {
+         label: "C",
+         text: "Se necesita registrar a los socios de la organización en el sistema.",
+       },
+       {
+         label: "D",
+         text: "Los datos de los socios son importantes para la gestión operativa.",
+       },
+     ],
+     tipo: "single",
+     respuestasCorrectas: ["B"],
+     tema: "lenguaje_natural_formal",
+     dificultad: "media",
+     esOficial: true,
+     justificación:
+       "Opción B usa símbolos formales (=, <>, Mientras, etc.), convenciones predefinidas y sintaxis rígida de pseudocódigo. Las demás son lenguaje natural: descriptivas, coloquiales, sin reglas formales.",
+   },
+   // Q24 - Multiple: Características de Lenguaje Natural vs Formal
+   {
+     id: "q24",
+     enunciado:
+       "¿Cuáles de las siguientes características corresponden al lenguaje formal en especificaciones de requisitos? (seleccione todas las que correspondan)",
+     opciones: [
+       { label: "A", text: "Mayor precisión en la expresión" },
+       { label: "B", text: "Fácil de entender para cualquier persona" },
+       { label: "C", text: "Usa símbolos y convenciones predefinidas" },
+       { label: "D", text: "Presenta mucha ambigüedad" },
+       { label: "E", text: "Sigue reglas de sintaxis estructuradas" },
+       { label: "F", text: "Comprensible por ejecutable por máquinas" },
+     ],
+     tipo: "multiple",
+     respuestasCorrectas: ["A", "C", "E"],
+     tema: "lenguaje_natural_formal",
+     dificultad: "media",
+     esOficial: true,
+     justificación:
+       "Lenguaje formal: A) mayor precisión (frente a ambigüedad), C) usa símbolos/convenciones (mátemática, pseudocódigo), E) sigue reglas de sintaxis (estructura rígida). NO son: B) fácil para cualquiera (es técnico), D) ambiguo (es justamente lo opuesto), F) ejecutable por máquinas (depende del formalismo, no siempre).",
+   },
 ];
 
 export function getQuestionBank(): Question[] {
