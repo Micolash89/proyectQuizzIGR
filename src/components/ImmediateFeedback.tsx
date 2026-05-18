@@ -220,22 +220,6 @@ const ImmediateFeedback = ({
                 />
               </motion.div>
             </motion.div>
-
-            {/* Continue Button */}
-            <motion.button
-              onClick={onContinue}
-              variants={itemVariants}
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              className={cn(
-                "w-full py-3 px-4 rounded-lg font-semibold text-white transition-all mt-2",
-                isCorrect
-                  ? "bg-green-500 hover:bg-green-600"
-                  : "bg-red-500 hover:bg-red-600"
-              )}
-            >
-              {questionNumber === totalQuestions ? "Ver Resultados" : "Siguiente Pregunta"}
-            </motion.button>
           </motion.div>
 
           {/* Footer Button - Sticky en el fondo */}
