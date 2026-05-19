@@ -8,6 +8,7 @@ import QuestionCard from "@/src/components/QuestionCard";
 import ImmediateFeedback from "@/src/components/ImmediateFeedback";
 import ResultsDashboard from "@/src/components/ResultsDashboard";
 import SolutionsPanel from "@/src/components/SolutionsPanel";
+import ThemeToggle from "@/src/components/ThemeToggle";
 
 export default function SimulatorPage() {
   const {
@@ -27,9 +28,12 @@ export default function SimulatorPage() {
   // Estado
   if (state.estado === "config") {
     return (
-      <SimulatorConfigForm
-        onSubmit={(config: SimulatorConfigType) => iniciarExamen(config)}
-      />
+      <>
+        <ThemeToggle />
+        <SimulatorConfigForm
+          onSubmit={(config: SimulatorConfigType) => iniciarExamen(config)}
+        />
+      </>
     );
   }
 
@@ -38,29 +42,32 @@ export default function SimulatorPage() {
     const modoInmediato = state.config?.modoFeedback === "inmediato";
 
     return (
-      <div>
-        <QuestionCard
-          key={preguntaActualData.id}
-          question={preguntaActualData}
-          questionNumber={state.preguntaActual + 1}
-          totalQuestions={state.preguntas.length}
-          onSubmitAnswer={(answers) => responderPregunta(answers)}
-          selectedAnswers={feedbackPendiente?.userAnswers || respuestaActual?.userAnswers || []}
-          isAnswered={modoInmediato ? !!feedbackPendiente : tieneRespuesta}
-          showFeedback={false}
-        />
-
-        {/* Feedback Modal (solo modo inmediato) */}
-        {modoInmediato && feedbackPendiente && (
-          <ImmediateFeedback
+      <>
+        <ThemeToggle />
+        <div>
+          <QuestionCard
+            key={preguntaActualData.id}
             question={preguntaActualData}
-            userAnswers={feedbackPendiente.userAnswers}
-            onContinue={continuarTrasFeedback}
             questionNumber={state.preguntaActual + 1}
             totalQuestions={state.preguntas.length}
+            onSubmitAnswer={(answers) => responderPregunta(answers)}
+            selectedAnswers={feedbackPendiente?.userAnswers || respuestaActual?.userAnswers || []}
+            isAnswered={modoInmediato ? !!feedbackPendiente : tieneRespuesta}
+            showFeedback={false}
           />
-        )}
-      </div>
+
+          {/* Feedback Modal (solo modo inmediato) */}
+          {modoInmediato && feedbackPendiente && (
+            <ImmediateFeedback
+              question={preguntaActualData}
+              userAnswers={feedbackPendiente.userAnswers}
+              onContinue={continuarTrasFeedback}
+              questionNumber={state.preguntaActual + 1}
+              totalQuestions={state.preguntas.length}
+            />
+          )}
+        </div>
+      </>
     );
   }
 
@@ -69,20 +76,26 @@ export default function SimulatorPage() {
 
     if (showSolutions) {
       return (
-        <SolutionsPanel
-          preguntas={state.preguntas}
-          respuestas={state.respuestas}
-          onClose={() => setShowSolutions(false)}
-        />
+        <>
+          <ThemeToggle />
+          <SolutionsPanel
+            preguntas={state.preguntas}
+            respuestas={state.respuestas}
+            onClose={() => setShowSolutions(false)}
+          />
+        </>
       );
     }
 
     return (
-      <ResultsDashboard
-        resultados={resultados}
-        onShowSolutions={() => setShowSolutions(true)}
-        onRestart={() => reiniciar()}
-      />
+      <>
+        <ThemeToggle />
+        <ResultsDashboard
+          resultados={resultados}
+          onShowSolutions={() => setShowSolutions(true)}
+          onRestart={() => reiniciar()}
+        />
+      </>
     );
   }
 

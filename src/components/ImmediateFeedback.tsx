@@ -106,7 +106,7 @@ const ImmediateFeedback = ({
         exit="exit"
       >
         <motion.div
-          className="bg-white rounded-lg shadow-2xl max-w-4xl w-full overflow-hidden my-8"
+          className="bg-card rounded-lg shadow-2xl max-w-4xl w-full overflow-hidden my-8 border border-border"
           variants={modalVariants}
           initial="hidden"
           animate="visible"
@@ -115,8 +115,8 @@ const ImmediateFeedback = ({
           {/* Header */}
           <motion.div
             className={cn(
-              "p-6 text-white flex items-center gap-3 sticky top-0",
-              isCorrect ? "bg-green-500" : "bg-red-500"
+              "p-6 text-primary-foreground flex items-center gap-3 sticky top-0",
+              isCorrect ? "bg-green-500" : "bg-destructive"
             )}
             variants={headerVariants}
           >
@@ -140,9 +140,9 @@ const ImmediateFeedback = ({
           >
             {/* Tus respuestas */}
             <motion.div variants={itemVariants}>
-              <p className="text-sm text-gray-500 mb-2 font-medium">Tus respuestas:</p>
-              <div className="bg-gray-100 p-3 rounded-lg">
-                <p className="font-semibold text-gray-900">
+              <p className="text-sm text-muted-foreground mb-2 font-medium">Tus respuestas:</p>
+              <div className="bg-muted p-3 rounded-lg border border-border">
+                <p className="font-semibold text-foreground">
                   {userAnswers.length === 0
                     ? "Ninguna"
                     : userAnswers.map((label) => {
@@ -151,7 +151,7 @@ const ImmediateFeedback = ({
                       }).join(", ")}
                 </p>
                 {userAnswers.length > 0 && (
-                  <div className="text-xs text-gray-600 mt-2 space-y-1">
+                  <div className="text-xs text-muted-foreground mt-2 space-y-1">
                     {userAnswers.map((label) => {
                       const option = question.opciones.find((o: Option) => o.label === label);
                       return (
@@ -168,12 +168,12 @@ const ImmediateFeedback = ({
             {/* Respuestas correctas */}
             {!isCorrect && (
               <motion.div variants={itemVariants}>
-                <p className="text-sm text-gray-500 mb-2 font-medium">Respuestas correctas:</p>
-                <div className="bg-green-100 p-3 rounded-lg border border-green-300">
-                  <p className="font-semibold text-green-900">
+                <p className="text-sm text-muted-foreground mb-2 font-medium">Respuestas correctas:</p>
+                <div className="bg-green-500/10 dark:bg-green-500/20 p-3 rounded-lg border border-green-500">
+                  <p className="font-semibold text-green-700 dark:text-green-400">
                     {question.respuestasCorrectas.join(", ")}
                   </p>
-                  <div className="text-xs text-green-700 mt-2 space-y-1">
+                  <div className="text-xs text-green-600 dark:text-green-400 mt-2 space-y-1">
                     {question.respuestasCorrectas.map((label: OptionLabel) => {
                       const option = question.opciones.find((o: Option) => o.label === label);
                       return (
@@ -190,27 +190,27 @@ const ImmediateFeedback = ({
             {/* Justification */}
             <motion.div
               variants={itemVariants}
-              className="bg-blue-50 border border-blue-200 rounded-lg p-4"
+              className="bg-primary/10 dark:bg-primary/20 border border-primary/30 rounded-lg p-4"
             >
-              <h4 className="font-semibold text-blue-900 mb-2">Justificación:</h4>
-              <p className="text-sm text-blue-800 leading-relaxed">
+              <h4 className="font-semibold text-primary dark:text-primary/90 mb-2">Justificación:</h4>
+              <p className="text-sm text-foreground leading-relaxed">
                 {question.justificación}
               </p>
             </motion.div>
 
             {/* Progress */}
             <motion.div variants={itemVariants}>
-              <div className="flex justify-between text-xs text-gray-600 mb-2">
+              <div className="flex justify-between text-xs text-muted-foreground mb-2">
                 <span className="font-medium">Progreso</span>
                 <span>
                   {questionNumber} de {totalQuestions}
                 </span>
               </div>
-              <motion.div className="w-full bg-gray-200 rounded-full h-2 overflow-hidden">
+              <motion.div className="w-full bg-muted rounded-full h-2 overflow-hidden border border-border">
                 <motion.div
                   className={cn(
                     "h-2 rounded-full",
-                    isCorrect ? "bg-green-500" : "bg-red-500"
+                    isCorrect ? "bg-green-500" : "bg-destructive"
                   )}
                   initial={{ width: 0 }}
                   animate={{
@@ -223,7 +223,7 @@ const ImmediateFeedback = ({
           </motion.div>
 
           {/* Footer Button - Sticky en el fondo */}
-          <div className="sticky bottom-0 bg-white border-t border-gray-200 p-6">
+          <div className="sticky bottom-0 bg-card border-t border-border p-6">
             <motion.button
               onClick={onContinue}
               variants={itemVariants}
@@ -233,7 +233,7 @@ const ImmediateFeedback = ({
                 "w-full py-3 px-4 rounded-lg font-semibold text-white transition-all",
                 isCorrect
                   ? "bg-green-500 hover:bg-green-600"
-                  : "bg-red-500 hover:bg-red-600"
+                  : "bg-destructive hover:bg-destructive/90"
               )}
             >
               {questionNumber === totalQuestions ? "Ver Resultados" : "Siguiente Pregunta"}

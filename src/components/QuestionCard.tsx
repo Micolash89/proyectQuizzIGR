@@ -27,8 +27,9 @@ const QuestionCard = ({
   const [localSelected, setLocalSelected] = useState<OptionLabel[]>(selectedAnswers);
   const isSingle = question.tipo === "single";
 
-  // Sincronizar localSelected cuando cambia la pregunta (por key) o selectedAnswers
+  // Sincronizar localSelected cuando cambia la pregunta (por key)
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setLocalSelected(selectedAnswers);
   }, [question.id, selectedAnswers]);
 
@@ -101,21 +102,21 @@ const QuestionCard = ({
 
   return (
     <motion.div
-      className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-4 flex items-center justify-center"
+      className="min-h-screen bg-background p-4 flex items-center justify-center"
       variants={containerVariants}
       initial="hidden"
       animate="visible"
       exit="exit"
     >
-      <motion.div className="bg-white rounded-lg shadow-xl max-w-2xl w-full overflow-hidden">
+      <motion.div className="bg-card rounded-lg shadow-xl max-w-2xl w-full overflow-hidden border border-border">
         {/* Header */}
-        <div className="bg-indigo-600 text-white p-6">
+        <div className="bg-primary text-primary-foreground p-6">
           <div className="flex justify-between items-center mb-4">
             <h2 className="text-lg font-semibold">
               Pregunta {questionNumber} de {totalQuestions}
             </h2>
             <motion.div
-              className="text-sm bg-indigo-700 px-3 py-1 rounded-full"
+              className="text-sm bg-primary/80 px-3 py-1 rounded-full"
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.3, delay: 0.1 }}
@@ -123,9 +124,9 @@ const QuestionCard = ({
               {question.tema}
             </motion.div>
           </div>
-          <motion.div className="w-full bg-indigo-500 rounded-full h-2 overflow-hidden">
+          <motion.div className="w-full bg-primary/50 rounded-full h-2 overflow-hidden">
             <motion.div
-              className="bg-green-400 h-2 rounded-full"
+              className="bg-accent h-2 rounded-full"
               initial={{ width: 0 }}
               animate={{
                 width: `${(questionNumber / totalQuestions) * 100}%`,
@@ -138,7 +139,7 @@ const QuestionCard = ({
         {/* Question */}
         <div className="p-8">
           <motion.h3
-            className="text-2xl font-bold text-gray-900 mb-8"
+            className="text-2xl font-bold text-foreground mb-8"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.3, delay: 0.1 }}
@@ -149,7 +150,7 @@ const QuestionCard = ({
           {/* Help text for multiple */}
           {!isSingle && !isAnswered && (
             <motion.p
-              className="text-sm text-blue-600 mb-4 font-medium"
+              className="text-sm text-primary mb-4 font-medium"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.3, delay: 0.15 }}
@@ -175,20 +176,19 @@ const QuestionCard = ({
                   whileTap={!isAnswered ? "tap" : ""}
                   onClick={() => handleSelectOption(option.label)}
                   className={cn(
-                    "w-full p-4 text-left rounded-lg transition-all cursor-pointer",
-                    isSingle ? "border-2" : "border-2",
+                    "w-full p-4 text-left rounded-lg transition-all cursor-pointer border-2",
                     isAnswered
                       ? "cursor-default"
-                      : "cursor-pointer hover:border-indigo-300",
+                      : "cursor-pointer hover:border-primary/50",
                     isSelected && isAnswered && isCorrectOption
-                      ? "border-green-500 bg-green-50"
+                      ? "border-green-500 bg-green-500/10 dark:bg-green-500/20"
                       : isSelected && isAnswered && !isCorrectOption
-                        ? "border-red-500 bg-red-50"
+                        ? "border-destructive bg-destructive/10 dark:bg-destructive/20"
                         : isSelected && !isAnswered
-                          ? "border-indigo-500 bg-indigo-50"
+                          ? "border-primary bg-primary/10 dark:bg-primary/20"
                           : isCorrectOption && isAnswered
-                            ? "border-green-500 bg-green-50"
-                            : "border-gray-200 bg-white"
+                            ? "border-green-500 bg-green-500/10 dark:bg-green-500/20"
+                            : "border-border bg-card"
                   )}
                 >
                   <div className="flex items-start gap-3">
@@ -197,11 +197,11 @@ const QuestionCard = ({
                       <div
                         className={cn(
                           "mt-1 w-5 h-5 rounded-full border-2 flex items-center justify-center flex-shrink-0",
-                          isSelected ? "border-indigo-600 bg-indigo-600" : "border-gray-300"
+                          isSelected ? "border-primary bg-primary" : "border-border"
                         )}
                       >
                         {isSelected && (
-                          <div className="w-2 h-2 bg-white rounded-full" />
+                          <div className="w-2 h-2 bg-primary-foreground rounded-full" />
                         )}
                       </div>
                     ) : (
@@ -209,12 +209,12 @@ const QuestionCard = ({
                       <div
                         className={cn(
                           "mt-1 w-5 h-5 rounded border-2 flex items-center justify-center flex-shrink-0",
-                          isSelected ? "border-indigo-600 bg-indigo-600" : "border-gray-300"
+                          isSelected ? "border-primary bg-primary" : "border-border"
                         )}
                       >
                         {isSelected && (
                           <svg
-                            className="w-3 h-3 text-white"
+                            className="w-3 h-3 text-primary-foreground"
                             fill="none"
                             stroke="currentColor"
                             viewBox="0 0 24 24"
@@ -230,10 +230,10 @@ const QuestionCard = ({
                       </div>
                     )}
                     <div className="flex-1">
-                      <span className="font-bold text-indigo-600 mr-2">
+                      <span className="font-bold text-primary mr-2">
                         {option.label}.
                       </span>
-                      <span className="text-gray-900">{option.text}</span>
+                      <span className="text-foreground">{option.text}</span>
                     </div>
                   </div>
                 </motion.div>
@@ -248,21 +248,21 @@ const QuestionCard = ({
               initial="hidden"
               animate="visible"
               className={cn(
-                "p-4 rounded-lg",
+                "p-4 rounded-lg border",
                 isCorrect
-                  ? "bg-green-100 border border-green-300"
-                  : "bg-red-100 border border-red-300"
+                  ? "bg-green-500/10 dark:bg-green-500/20 border-green-500"
+                  : "bg-destructive/10 dark:bg-destructive/20 border-destructive"
               )}
             >
               <h4
                 className={cn(
                   "font-bold mb-2",
-                  isCorrect ? "text-green-800" : "text-red-800"
+                  isCorrect ? "text-green-700 dark:text-green-400" : "text-destructive dark:text-destructive/80"
                 )}
               >
                 {isCorrect ? "✓ Respuesta Correcta" : "✗ Respuesta Incorrecta"}
               </h4>
-              <p className={cn(isCorrect ? "text-green-700" : "text-red-700")}>
+              <p className={cn(isCorrect ? "text-green-600 dark:text-green-400" : "text-destructive dark:text-destructive/70")}>
                 {question.justificación}
               </p>
             </motion.div>
@@ -278,7 +278,7 @@ const QuestionCard = ({
             >
               <button
                 onClick={handleSubmitMultiple}
-                className="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-8 rounded-lg transition-all active:scale-95"
+                className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold py-3 px-8 rounded-lg transition-all active:scale-95"
               >
                 Verificar Respuesta
               </button>

@@ -69,19 +69,19 @@ const SimulatorConfigForm = ({
 
   return (
     <motion.div
-      className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center p-4"
+      className="min-h-screen bg-background flex items-center justify-center p-4"
       variants={containerVariants}
       initial="hidden"
       animate="visible"
     >
       <motion.div
-        className="bg-white rounded-lg shadow-xl p-8 max-w-md w-full"
+        className="bg-card rounded-lg shadow-xl p-8 max-w-md w-full border border-border"
         variants={containerVariants}
         initial="hidden"
         animate="visible"
       >
         <motion.h1
-          className="text-3xl font-bold text-gray-900 mb-2"
+          className="text-3xl font-bold text-foreground mb-2"
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1, duration: 0.3 }}
@@ -89,7 +89,7 @@ const SimulatorConfigForm = ({
           Simulador IGR
         </motion.h1>
         <motion.p
-          className="text-gray-600 mb-8"
+          className="text-muted-foreground mb-8"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.15, duration: 0.3 }}
@@ -110,7 +110,7 @@ const SimulatorConfigForm = ({
             custom={0}
             variants={formSectionVariants}
           >
-            <legend className="text-sm font-semibold text-gray-900">
+            <legend className="text-sm font-semibold text-foreground">
               Cantidad de Preguntas
             </legend>
             <div className="space-y-2">
@@ -131,9 +131,9 @@ const SimulatorConfigForm = ({
                     name="cantidadPreguntas"
                     value={option.value}
                     defaultChecked={option.value === "15"}
-                    className="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 cursor-pointer"
+                    className="h-4 w-4 text-primary focus:ring-primary border-input cursor-pointer"
                   />
-                  <span className="ml-3 text-gray-700">{option.label}</span>
+                  <span className="ml-3 text-foreground">{option.label}</span>
                 </motion.label>
               ))}
             </div>
@@ -145,7 +145,7 @@ const SimulatorConfigForm = ({
             custom={1}
             variants={formSectionVariants}
           >
-            <legend className="text-sm font-semibold text-gray-900">
+            <legend className="text-sm font-semibold text-foreground">
               Modo de Feedback
             </legend>
             <div className="space-y-2">
@@ -173,11 +173,11 @@ const SimulatorConfigForm = ({
                     name="modoFeedback"
                     value={option.value}
                     defaultChecked={option.value === "inmediato"}
-                    className="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 cursor-pointer"
+                    className="h-4 w-4 text-primary focus:ring-primary border-input cursor-pointer"
                   />
-                  <span className="ml-3 text-gray-700">
+                  <span className="ml-3 text-foreground">
                     {option.label}
-                    <span className="block text-xs text-gray-500">
+                    <span className="block text-xs text-muted-foreground">
                       {option.desc}
                     </span>
                   </span>
@@ -195,10 +195,10 @@ const SimulatorConfigForm = ({
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             className={cn(
-              "w-full py-3 px-4 rounded-lg font-semibold text-white transition-all",
+              "w-full py-3 px-4 rounded-lg font-semibold text-primary-foreground transition-all",
               isLoading
-                ? "bg-gray-400 cursor-not-allowed"
-                : "bg-indigo-600 hover:bg-indigo-700"
+                ? "bg-muted cursor-not-allowed"
+                : "bg-primary hover:opacity-90"
             )}
           >
             {isLoading ? "Iniciando..." : "Iniciar Examen"}
@@ -206,12 +206,12 @@ const SimulatorConfigForm = ({
         </motion.form>
 
         <motion.div
-          className="mt-8 pt-6 border-t border-gray-200"
+          className="mt-8 pt-6 border-t border-border"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.5, duration: 0.3 }}
         >
-          <p className="text-xs text-gray-500 text-center">
+          <p className="text-xs text-muted-foreground text-center">
             Examen basado en la teoría del 1er parcial de IGR
           </p>
         </motion.div>

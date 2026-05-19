@@ -25,34 +25,6 @@ const ResultsDashboard = ({
   };
 
   const color = getEvaluationColor(resultados.porcentaje);
-  const colorMap = {
-    green: {
-      bg: "bg-green-50",
-      border: "border-green-200",
-      text: "text-green-900",
-      badge: "bg-green-100 text-green-800",
-    },
-    yellow: {
-      bg: "bg-yellow-50",
-      border: "border-yellow-200",
-      text: "text-yellow-900",
-      badge: "bg-yellow-100 text-yellow-800",
-    },
-    orange: {
-      bg: "bg-orange-50",
-      border: "border-orange-200",
-      text: "text-orange-900",
-      badge: "bg-orange-100 text-orange-800",
-    },
-    red: {
-      bg: "bg-red-50",
-      border: "border-red-200",
-      text: "text-red-900",
-      badge: "bg-red-100 text-red-800",
-    },
-  };
-
-  const styles = colorMap[color];
 
   const topicNames: Record<TopicKey, string> = {
     sdlc: "Ciclo de Vida de Software",
@@ -116,7 +88,7 @@ const ResultsDashboard = ({
 
   return (
     <motion.div
-      className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-4 py-8"
+      className="min-h-screen bg-background p-4 py-8"
       variants={containerVariants}
       initial="hidden"
       animate="visible"
@@ -127,8 +99,12 @@ const ResultsDashboard = ({
           variants={scoreVariants}
           className={cn(
             "rounded-lg border-2 p-8 mb-8 text-center",
-            styles.bg,
-            styles.border
+            {
+              "bg-green-500/10 dark:bg-green-500/20 border-green-500": color === "green",
+              "bg-yellow-500/10 dark:bg-yellow-500/20 border-yellow-500": color === "yellow",
+              "bg-orange-500/10 dark:bg-orange-500/20 border-orange-500": color === "orange",
+              "bg-destructive/10 dark:bg-destructive/20 border-destructive": color === "red",
+            }
           )}
         >
           <motion.div
@@ -136,12 +112,24 @@ const ResultsDashboard = ({
             animate={{ scale: 1, opacity: 1 }}
             transition={{ type: "spring" as const, stiffness: 80, damping: 15, delay: 0.2 }}
           >
-            <h1 className={cn("text-5xl font-bold mb-4", styles.text)}>
+            <h1
+              className={cn("text-5xl font-bold mb-4", {
+                "text-green-700 dark:text-green-400": color === "green",
+                "text-yellow-700 dark:text-yellow-400": color === "yellow",
+                "text-orange-700 dark:text-orange-400": color === "orange",
+                "text-destructive dark:text-destructive/80": color === "red",
+              })}
+            >
               {resultados.porcentaje}%
             </h1>
           </motion.div>
           <motion.p
-            className={cn("text-xl font-semibold mb-2", styles.text)}
+            className={cn("text-xl font-semibold mb-2", {
+              "text-green-700 dark:text-green-400": color === "green",
+              "text-yellow-700 dark:text-yellow-400": color === "yellow",
+              "text-orange-700 dark:text-orange-400": color === "orange",
+              "text-destructive dark:text-destructive/80": color === "red",
+            })}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.3, duration: 0.4 }}
@@ -149,7 +137,12 @@ const ResultsDashboard = ({
             {resultados.evaluación}
           </motion.p>
           <motion.p
-            className={cn("text-sm", styles.text)}
+            className={cn("text-sm", {
+              "text-green-700 dark:text-green-400": color === "green",
+              "text-yellow-700 dark:text-yellow-400": color === "yellow",
+              "text-orange-700 dark:text-orange-400": color === "orange",
+              "text-destructive dark:text-destructive/80": color === "red",
+            })}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.4, duration: 0.4 }}
@@ -165,22 +158,22 @@ const ResultsDashboard = ({
             {
               value: resultados.aciertos,
               label: "Respuestas Correctas",
-              color: "text-green-600",
+              color: "text-green-600 dark:text-green-400",
             },
             {
               value: resultados.errores,
               label: "Respuestas Incorrectas",
-              color: "text-red-600",
+              color: "text-destructive dark:text-destructive/80",
             },
             {
               value: resultados.totalPreguntas,
               label: "Total de Preguntas",
-              color: "text-indigo-600",
+              color: "text-primary dark:text-primary/90",
             },
           ].map((stat, i) => (
             <motion.div
               key={i}
-              className="bg-white rounded-lg p-6 shadow-md text-center"
+              className="bg-card rounded-lg p-6 shadow-md text-center border border-border"
               custom={i}
               variants={statVariants}
             >
@@ -197,7 +190,7 @@ const ResultsDashboard = ({
               >
                 {stat.value}
               </motion.div>
-              <p className="text-gray-600 text-sm">{stat.label}</p>
+              <p className="text-muted-foreground text-sm">{stat.label}</p>
             </motion.div>
           ))}
         </div>
@@ -205,9 +198,9 @@ const ResultsDashboard = ({
         {/* Topic Breakdown */}
         <motion.div
           variants={itemVariants}
-          className="bg-white rounded-lg shadow-md p-6 mb-8"
+          className="bg-card rounded-lg shadow-md p-6 mb-8 border border-border"
         >
-          <h2 className="text-xl font-bold text-gray-900 mb-6">
+          <h2 className="text-xl font-bold text-foreground mb-6">
             Desglose por Tema
           </h2>
           <div className="space-y-4">
@@ -226,16 +219,16 @@ const ResultsDashboard = ({
                   transition={{ delay: 0.4 + index * 0.05, duration: 0.3 }}
                 >
                   <div className="flex justify-between items-center mb-2">
-                    <label className="text-sm font-semibold text-gray-700">
+                    <label className="text-sm font-semibold text-foreground">
                       {topicNames[tema as TopicKey]}
                     </label>
-                    <span className="text-sm font-bold text-indigo-600">
+                    <span className="text-sm font-bold text-primary">
                       {topicStats.correctas}/{topicStats.total} ({porcentajeLocal}%)
                     </span>
                   </div>
-                  <div className="w-full bg-gray-200 rounded-full h-2 overflow-hidden">
+                  <div className="w-full bg-muted rounded-full h-2 overflow-hidden border border-border">
                     <motion.div
-                      className="bg-indigo-600 h-2 rounded-full"
+                      className="bg-primary h-2 rounded-full"
                       initial={{ width: 0 }}
                       animate={{ width: `${porcentajeLocal}%` }}
                       transition={{
@@ -262,7 +255,7 @@ const ResultsDashboard = ({
             onClick={onShowSolutions}
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
-            className="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-6 rounded-lg transition-all"
+            className="flex-1 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold py-3 px-6 rounded-lg transition-all"
           >
             Ver Soluciones Completas
           </motion.button>
@@ -270,7 +263,7 @@ const ResultsDashboard = ({
             onClick={onRestart}
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
-            className="flex-1 bg-white border-2 border-indigo-600 text-indigo-600 hover:bg-indigo-50 font-semibold py-3 px-6 rounded-lg transition-all"
+            className="flex-1 bg-card border-2 border-primary text-primary hover:bg-primary/10 dark:hover:bg-primary/20 font-semibold py-3 px-6 rounded-lg transition-all"
           >
             Hacer Otro Examen
           </motion.button>

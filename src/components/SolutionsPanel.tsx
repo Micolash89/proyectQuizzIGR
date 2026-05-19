@@ -37,7 +37,7 @@ const SolutionsPanel = ({
 
   return (
     <motion.div
-      className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-4 py-8"
+      className="min-h-screen bg-background p-4 py-8"
       variants={containerVariants}
       initial="hidden"
       animate="visible"
@@ -48,14 +48,14 @@ const SolutionsPanel = ({
           className="flex justify-between items-center mb-8"
           variants={itemVariants}
         >
-          <h1 className="text-3xl font-bold text-gray-900">
+          <h1 className="text-3xl font-bold text-foreground">
             Soluciones Completas
           </h1>
           <motion.button
             onClick={onClose}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className="bg-white hover:bg-gray-100 text-gray-900 font-semibold py-2 px-4 rounded-lg transition-all border border-gray-300"
+            className="bg-card hover:bg-muted text-foreground font-semibold py-2 px-4 rounded-lg transition-all border border-border"
           >
             Cerrar
           </motion.button>
@@ -82,17 +82,17 @@ const SolutionsPanel = ({
                 className={cn(
                   "rounded-lg border-2 p-6 cursor-default",
                   esCorrecta
-                    ? "bg-green-50 border-green-200"
-                    : "bg-red-50 border-red-200"
+                    ? "bg-green-500/10 dark:bg-green-500/20 border-green-500"
+                    : "bg-destructive/10 dark:bg-destructive/20 border-destructive"
                 )}
               >
                 {/* Question Header */}
                 <div className="flex justify-between items-start mb-4">
                   <div className="flex-1">
-                    <h3 className="text-lg font-bold text-gray-900 mb-2">
+                    <h3 className="text-lg font-bold text-foreground mb-2">
                       Pregunta {index + 1}
                     </h3>
-                    <p className="text-gray-800">{pregunta.enunciado}</p>
+                    <p className="text-foreground">{pregunta.enunciado}</p>
                   </div>
                   <motion.div
                     className="ml-4"
@@ -104,8 +104,8 @@ const SolutionsPanel = ({
                       className={cn(
                         "inline-block px-3 py-1 rounded-full text-sm font-semibold",
                         esCorrecta
-                          ? "bg-green-200 text-green-800"
-                          : "bg-red-200 text-red-800"
+                          ? "bg-green-500/30 dark:bg-green-500/40 text-green-700 dark:text-green-400"
+                          : "bg-destructive/30 dark:bg-destructive/40 text-destructive dark:text-destructive/80"
                       )}
                     >
                       {esCorrecta ? "✓ Correcta" : "✗ Incorrecta"}
@@ -115,7 +115,7 @@ const SolutionsPanel = ({
 
                 {/* Options */}
                 <div className="mb-6 space-y-2">
-                  <p className="text-sm font-semibold text-gray-600 mb-3">
+                  <p className="text-sm font-semibold text-muted-foreground mb-3">
                     Opciones:
                   </p>
                   {pregunta.opciones.map((option: Option, optionIndex) => {
@@ -136,12 +136,12 @@ const SolutionsPanel = ({
                         className={cn(
                           "p-3 rounded-lg border-2",
                           isUserAnswer && isCorrectAnswer
-                            ? "bg-green-100 border-green-300"
+                            ? "bg-green-500/10 dark:bg-green-500/20 border-green-500"
                             : isUserAnswer && !isCorrectAnswer
-                              ? "bg-red-100 border-red-300"
+                              ? "bg-destructive/10 dark:bg-destructive/20 border-destructive"
                               : isCorrectAnswer
-                                ? "bg-green-100 border-green-300"
-                                : "bg-white border-gray-200"
+                                ? "bg-green-500/10 dark:bg-green-500/20 border-green-500"
+                                : "bg-card border-border"
                         )}
                       >
                         <div className="flex items-start gap-3">
@@ -149,19 +149,19 @@ const SolutionsPanel = ({
                             {option.label}.
                           </span>
                           <div className="flex-1">
-                            <p className="text-gray-900">{option.text}</p>
+                            <p className="text-foreground">{option.text}</p>
                             {isUserAnswer && isCorrectAnswer && (
-                              <p className="text-xs text-green-700 font-semibold mt-1">
+                              <p className="text-xs text-green-700 dark:text-green-400 font-semibold mt-1">
                                 ✓ Tu respuesta (correcta)
                               </p>
                             )}
                             {isUserAnswer && !isCorrectAnswer && (
-                              <p className="text-xs text-red-700 font-semibold mt-1">
+                              <p className="text-xs text-destructive dark:text-destructive/80 font-semibold mt-1">
                                 ✗ Tu respuesta (incorrecta)
                               </p>
                             )}
                             {!isUserAnswer && isCorrectAnswer && (
-                              <p className="text-xs text-green-700 font-semibold mt-1">
+                              <p className="text-xs text-green-700 dark:text-green-400 font-semibold mt-1">
                                 ✓ Respuesta correcta
                               </p>
                             )}
@@ -174,21 +174,21 @@ const SolutionsPanel = ({
 
                 {/* Justification */}
                 <motion.div
-                  className="bg-white rounded-lg p-4 border border-gray-200"
+                  className="bg-muted rounded-lg p-4 border border-border"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.2 + index * 0.05 }}
                 >
-                  <h4 className="font-semibold text-gray-900 mb-2">
+                  <h4 className="font-semibold text-foreground mb-2">
                     Justificación:
                   </h4>
-                  <p className="text-gray-700 text-sm leading-relaxed">
+                  <p className="text-foreground text-sm leading-relaxed">
                     {pregunta.justificación}
                   </p>
                 </motion.div>
 
                 {/* Metadata */}
-                <div className="mt-4 flex gap-4 text-xs text-gray-600">
+                <div className="mt-4 flex gap-4 text-xs text-muted-foreground">
                   <span>Tema: {pregunta.tema}</span>
                   <span>Dificultad: {pregunta.dificultad}</span>
                   <span>
@@ -213,7 +213,7 @@ const SolutionsPanel = ({
             onClick={onClose}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-8 rounded-lg transition-all"
+            className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold py-3 px-8 rounded-lg transition-all"
           >
             Volver a Resultados
           </motion.button>
