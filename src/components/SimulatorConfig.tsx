@@ -21,7 +21,7 @@ const SimulatorConfigForm = ({
     const config: SimulatorConfig = {
       cantidadPreguntas: parseInt(
         formData.get("cantidadPreguntas") as string
-      ) as 15 | 25 | 50,
+      ) as 15 | 24,
       modoFeedback: (formData.get("modoFeedback") as string) as
         | "inmediato"
         | "final",
@@ -116,8 +116,7 @@ const SimulatorConfigForm = ({
             <div className="space-y-2">
               {[
                 { value: "15", label: "15 preguntas" },
-                { value: "25", label: "25 preguntas" },
-                { value: "50", label: "Todas (24)" },
+                { value: "24", label: "24 preguntas" },
               ].map((option, i) => (
                 <motion.label
                   key={option.value}
