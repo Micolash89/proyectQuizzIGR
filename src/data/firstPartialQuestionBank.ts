@@ -527,27 +527,69 @@ export const firstPartialQuestionBank: Question[] = [
      justificación:
        "Opción B usa símbolos formales (=, <>, Mientras, etc.), convenciones predefinidas y sintaxis rígida de pseudocódigo. Las demás son lenguaje natural: descriptivas, coloquiales, sin reglas formales.",
    },
-   // Q24 - Multiple: Características de Lenguaje Natural vs Formal
-   {
-     id: "q24",
-     enunciado:
-       "¿Cuáles de las siguientes características corresponden al lenguaje formal en especificaciones de requisitos? (seleccione todas las que correspondan)",
-     opciones: [
-       { label: "A", text: "Mayor precisión en la expresión" },
-       { label: "B", text: "Fácil de entender para cualquier persona" },
-       { label: "C", text: "Usa símbolos y convenciones predefinidas" },
-       { label: "D", text: "Presenta mucha ambigüedad" },
-       { label: "E", text: "Sigue reglas de sintaxis estructuradas" },
-       { label: "F", text: "Comprensible por ejecutable por máquinas" },
-     ],
-     tipo: "multiple",
-     respuestasCorrectas: ["A", "C", "E"],
-     tema: "lenguaje_natural_formal",
-     dificultad: "media",
-     esOficial: true,
-     justificación:
-       "Lenguaje formal: A) mayor precisión (frente a ambigüedad), C) usa símbolos/convenciones (mátemática, pseudocódigo), E) sigue reglas de sintaxis (estructura rígida). NO son: B) fácil para cualquiera (es técnico), D) ambiguo (es justamente lo opuesto), F) ejecutable por máquinas (depende del formalismo, no siempre).",
-   },
+    // Q24 - Multiple: Características de Lenguaje Natural vs Formal
+    {
+      id: "q24",
+      enunciado:
+        "¿Cuáles de las siguientes características corresponden al lenguaje formal en especificaciones de requisitos? (seleccione todas las que correspondan)",
+      opciones: [
+        { label: "A", text: "Mayor precisión en la expresión" },
+        { label: "B", text: "Fácil de entender para cualquier persona" },
+        { label: "C", text: "Usa símbolos y convenciones predefinidas" },
+        { label: "D", text: "Presenta mucha ambigüedad" },
+        { label: "E", text: "Sigue reglas de sintaxis estructuradas" },
+        { label: "F", text: "Comprensible por ejecutable por máquinas" },
+      ],
+      tipo: "multiple",
+      respuestasCorrectas: ["A", "C", "E"],
+      tema: "lenguaje_natural_formal",
+      dificultad: "media",
+      esOficial: true,
+      justificación:
+        "Lenguaje formal: A) mayor precisión (frente a ambigüedad), C) usa símbolos/convenciones (mátemática, pseudocódigo), E) sigue reglas de sintaxis (estructura rígida). NO son: B) fácil para cualquiera (es técnico), D) ambiguo (es justamente lo opuesto), F) ejecutable por máquinas (depende del formalismo, no siempre).",
+    },
+    // Q25 - Single: Objetivo del profesional de IR
+    {
+      id: "q25",
+      enunciado:
+        "Conforme lo estudiado en la presente asignatura ¿Qué objetivo debe guiar su trabajo como profesional de la ingeniería de requisitos?",
+      opciones: [
+        { label: "A", text: "Asegurar que la aplicación esté bien construida" },
+        { label: "B", text: "Garantizar que la aplicación haga estrictamente lo que el CEO de sistema indique y como lo indique" },
+        { label: "C", text: "Producir la suficiente cantidad de especificaciones que justifiquen su desempeño como ingeniero de requisitos" },
+        { label: "D", text: "Comprender, representar y comunicar lo que el cliente realmente necesita" },
+        { label: "E", text: "Establecer las estrategias y arquitecturas que garanticen la satisfacción de la necesidad del cliente" },
+        { label: "F", text: "Instrumentar las tecnologías y técnicas que permitan implementar concretamente el producto concebido" },
+        { label: "G", text: "Todos los anteriores" },
+        { label: "H", text: "Ninguno de los listados" },
+      ],
+      tipo: "single",
+      respuestasCorrectas: ["D"],
+      tema: "ingeniería_requisitos",
+      dificultad: "media",
+      esOficial: true,
+      justificación:
+        "El objetivo principal del ingeniero de requisitos es comprender, representar y comunicar las necesidades reales del cliente. Las otras opciones pertenecen a fases posteriores (diseño, implementación) o no son responsabilidad central de IR.",
+    },
+    // Q26 - Single: Errores por especificación errónea
+    {
+      id: "q26",
+      enunciado:
+        "Dada una errónea especificación de requisitos, independientemente de la calidad del diseño o de la implementación, al momento de evaluar el sistema desarrollado, se obtendrán:",
+      opciones: [
+        { label: "A", text: "Funcionalidades correctas" },
+        { label: "B", text: "Errores en las funcionalidades, pero corregibles" },
+        { label: "C", text: "Errores incorregibles en las funcionalidades, pero evidentes" },
+        { label: "D", text: "Errores ocultos" },
+      ],
+      tipo: "single",
+      respuestasCorrectas: ["D"],
+      tema: "ingeniería_requisitos",
+      dificultad: "media",
+      esOficial: true,
+      justificación:
+        "Una especificación errónea genera errores ocultos que no se detectan en diseño o implementación (que se ejecutan correctamente según la especificación falsa). El sistema satisface requisitos mal definidos, resultando en errores imperceptibles para el usuario hasta que se detecta la discrepancia con la necesidad real.",
+    },
 ];
 
 export function getQuestionBank(): Question[] {

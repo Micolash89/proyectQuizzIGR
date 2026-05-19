@@ -279,7 +279,7 @@ function seededShuffle<T>(array: T[], seed: number): T[] {
 
 /**
  * Selecciona preguntas en orden pseudoaleatorio pero ESTABLE
- * Garantiza que: 15 ⊆ 24 (mismo prefijo para cada cantidad)
+ * Garantiza que: 15 ⊆ 26 (mismo prefijo para cada cantidad)
  */
 function seleccionarPreguntas(
   questionBank: Question[],

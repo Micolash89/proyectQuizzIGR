@@ -18,10 +18,10 @@ const SimulatorConfigForm = ({
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
 
-    const config: SimulatorConfig = {
-      cantidadPreguntas: parseInt(
-        formData.get("cantidadPreguntas") as string
-      ) as 15 | 24,
+     const config: SimulatorConfig = {
+       cantidadPreguntas: parseInt(
+         formData.get("cantidadPreguntas") as string
+       ) as 15 | 26,
       modoFeedback: (formData.get("modoFeedback") as string) as
         | "inmediato"
         | "final",
@@ -115,9 +115,9 @@ const SimulatorConfigForm = ({
             </legend>
             <div className="space-y-2">
               {[
-                { value: "15", label: "15 preguntas" },
-                { value: "24", label: "24 preguntas" },
-              ].map((option, i) => (
+                 { value: "15", label: "15 preguntas" },
+                 { value: "26", label: "Todas (26)" },
+               ].map((option, i) => (
                 <motion.label
                   key={option.value}
                   className="flex items-center cursor-pointer"

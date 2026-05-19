@@ -41,7 +41,7 @@ export interface AnswerRecord {
 export type FeedbackMode = "inmediato" | "final";
 
 export interface SimulatorConfig {
-  cantidadPreguntas: 15 | 24;
+  cantidadPreguntas: 15 | 26;
   modoFeedback: FeedbackMode;
 }
 
